@@ -1,8 +1,8 @@
 /* Desktop reference: Figma 4012:1333, 1920 × 9045.
-   The contained, three-card benefits slider and previous requested changes remain. */
+   Desktop dimensions follow the reference artboard. */
 @media (min-width: 1280px) {
   body { font-optical-sizing: none; }
-  .hero:before { background-size: cover, min(143.6vw, 2757px) min(88.07vw, 1691px); background-position: center, 48.2% clamp(-110px, -5.75vw, 0px); }
+  .hero:before { background-size: cover, auto max(109.8%, 55.814vw); background-position: center, 48.2% clamp(-110px, -5.75vw, 0px); }
   h2 { line-height: 1.21875; }
   .header { display: grid; grid-template-columns: 205px 85px 591px 127px 192px; gap: 0; }
   .header > .brand { grid-column: 1; }
@@ -22,17 +22,30 @@
   .hero-callout p { line-height: 1.0867236; }
   .benefits { padding-top: 226.8px; }
   .benefits h2 { line-height: 1.0430949; }
-  .benefit-track { margin-top: 76.45px; }
-  .benefit-symbol { transform: scale(.8723); transform-origin: bottom right; }
-  .about { padding-top: 183.2px; padding-bottom: 100px; }
+  .benefit-track {
+    margin: 76.45px 0 0 max(32px, calc((100% - 1200px) / 2));
+    width: auto;
+    gap: 40px;
+    padding-bottom: 14px;
+  }
+
+  .benefit > div { padding: 23px; }
+  .benefit h3 { line-height: 1.2; }
+  .benefit p { margin-top: 18px; }
+  .benefit-symbol { right: 3px; }
+  .benefits .round {
+    background: linear-gradient(#ffffffcf,#d6d8e18c), url('assets/3f705.png') center / cover;
+  }
+  .benefit-symbol { transform: none; }
+  .about { padding-top: 114px; padding-bottom: 100px; }
   .about-copy { grid-template-columns: 640px 449px; gap: 111px; min-height: 215px; margin-top: 35px; }
   .about-copy > p:last-child { line-height: 1.0867236; }
   .stats { height: 205px; margin-top: 0; margin-bottom: 52px; }
   .stats > div { padding: 29px 24px 0; }
   .stats strong { font-size: 77.268px; line-height: 1.0430949; height: 81px; }
   .stats p { margin-top: 10px; line-height: 1.0430949; }
-  .engineering { left: 327px; right: auto; top: -772px; height: 907px; }
-  .engineering img { display: block; position: absolute; max-width: none; }
+  .engineering { left: 327px; right: auto; top: -658px; height: 907px; opacity: 1; }
+  .engineering > img, .engineering > img:not(:first-child) { display: block; position: absolute; max-width: none; }
   .engineering .label-top { left: 627px; top: 149px; }
   .engineering .label-left { left: 22.7px; top: 432.1px; }
   .engineering .label-bottom { left: 132px; top: 715.3px; }
@@ -116,4 +129,14 @@
   .footer-logos { padding-left: 5px; }
   .footer-contacts b { line-height: 17px; margin-bottom: 6px; }
   .footer-bottom { margin-top: 18px; padding-top: 15px; font-size: 11.79px; line-height: 1.2; }
+}
+
+@media (min-width: 1001px) {
+  .benefit-track {
+    --benefit-gap: clamp(20px, 2.1vw, 40px);
+    gap: var(--benefit-gap);
+    margin-inline: max(32px, calc((100% - 1200px) / 2)) 0;
+    width: auto;
+  }
+  .benefit { flex-basis: calc((100% - 3 * var(--benefit-gap)) / 3.5); }
 }

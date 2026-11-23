@@ -1,0 +1,17 @@
+{
+  "background": {
+    "file": "case-empty-stage.png",
+    "reference": "a2e18.png",
+    "method": "Built-in image generation: remove the truck, wheels, shadow and colored reflections; reconstruct an empty stage while preserving the camera, quarry, architecture and colors."
+  },
+  "rusakBackground": {
+    "file": "case-rusak-empty-stage.png",
+    "reference": "eb2b4.png",
+    "method": "Built-in image edit: remove the vehicle and reflections while preserving the distinct snowy mountains, purple arcs and right-hand architectural arch."
+  },
+  "vehicles": {
+    "belaz": { "file": "case-belaz-transparent.png", "reference": "a2e18.png", "method": "Built-in transparent cutout edit: isolate the complete truck, remove scenery and floor, including open gaps between railings and underbody." },
+    "rusak": { "file": "case-rusak-transparent.png", "reference": "eb2b4.png", "method": "Built-in transparent cutout edit: isolate the complete vehicle, remove scenery and floor, including open gaps under the vehicle." }
+  },
+  "animation": "Full tyre-and-rim masks, source masks that exclude bodywork before rotation, stationary body overlay with occlusion masks. Wheel angle is linked to vehicle displacement. No annular wheel masks are used."
+}

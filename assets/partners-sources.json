@@ -1,0 +1,31 @@
+{
+  "partners-energy-color.png": {
+    "source": "https://flag2009.bureau.ru/gerb-inside.html",
+    "download": "https://flag2009.bureau.ru/i/gerb.png"
+  },
+  "partners-science-color.svg": {
+    "source": "https://minobrnauki.gov.ru/",
+    "download": "https://minobrnauki.gov.ru/local/templates/minobr/images/dest/logo-mobile.svg",
+    "note": "Complete blue emblem paths retained; wordmark excluded, viewBox includes padding on all sides."
+  },
+  "partners-industry-color.svg": {
+    "source": "https://logo-teka.com/minpromtorg-rossii/",
+    "download": "https://logo-teka.com/download/logo/70333/svg/?lt_dl_lang=ru"
+  },
+  "partners-yamal-color.gif": {
+    "source": "https://www.heraldicum.ru/russia/subjects/yamal.htm",
+    "download": "https://www.heraldicum.ru/russia/subjects/images/yamal.gif"
+  },
+  "partners-sakhalin-color.gif": {
+    "source": "https://www.heraldicum.ru/russia/subjects/sahalin.htm",
+    "download": "https://www.heraldicum.ru/russia/subjects/images/sahalin.gif"
+  },
+  "b8eed.png": {
+    "source": "Original Figma asset",
+    "note": "Original monochrome logo retained. SVG overlay maps dark pixels to purple while keeping white pixels white."
+  },
+  "partners-energynet-accent.svg": {
+    "source": "b8eed.png",
+    "note": "Same raster artwork embedded in SVG with a colour matrix; no contour changes. White background preserved."
+  }
+}

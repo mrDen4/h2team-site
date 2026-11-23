@@ -1,0 +1,44 @@
+.case-section.has-vehicle-motion .case-image,
+.case-section.has-vehicle-motion.is-rusak .case-image {
+  background-image: url('assets/case-empty-stage.png');
+  background-size: cover; background-position: center;
+}
+.has-vehicle-motion .case-image::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('assets/case-rusak-empty-stage.png') no-repeat;
+  background-size: inherit;
+  background-position: inherit;
+  background-color: inherit;
+  opacity: 0;
+  transition: opacity 750ms ease-in-out;
+  pointer-events: none;
+}
+.has-vehicle-motion.is-rusak .case-image::before { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .has-vehicle-motion .case-image::before { transition: none; }
+}
+.case-section.has-vehicle-motion .case-image::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(160deg,#ffffffe6 8%,#ffffff7a 34%,transparent 50%),linear-gradient(0deg,#61385ae6,transparent 28%);
+}
+.vehicle-scene { position:absolute; left:50%; transform:translateX(-50%); max-width:none; overflow:visible; pointer-events:none; visibility:hidden; }
+.has-vehicle-motion .vehicle-scene { visibility:visible; }
+.vehicle-shadow { filter:blur(18px); }
+.lamp-halo { filter:blur(12px); }
+.case-vehicle, .vehicle-wheel { transform-box:view-box; transform-origin:0 0; }
+.case-section[data-vehicle-state="leaving"] .case-callouts,
+.case-section[data-vehicle-state="entering"] .case-callouts,
+.case-section[data-vehicle-state="leaving"] .case-bottom,
+.case-section[data-vehicle-state="entering"] .case-bottom { visibility:hidden; }
+.case-controls button:disabled { cursor:wait; }
+@media(max-width:640px) {
+  .case-section.has-vehicle-motion .case-image,
+  .case-section.has-vehicle-motion.is-rusak .case-image {
+    background-size:auto 480px; background-position:center 280px; background-color:#f1eef4;
+  }
+  .case-section.has-vehicle-motion .case-image::after {
+    background:linear-gradient(160deg,#ffffffe6 8%,#ffffff7a 34%,transparent 50%),linear-gradient(180deg,transparent 580px,#61385a 760px);
+  }
+}
