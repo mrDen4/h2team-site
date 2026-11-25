@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 const read = file => fs.readFile(file, 'utf8');
-let home = await read('index.html');
-const text = Object.fromEntries(JSON.parse(await read('page-content.json')).map(x => [x.id, x.text]));
+const home = await read('index.html');
+const text = Object.fromEntries(JSON.parse(await read('data/page-content.json')).map(x => [x.id, x.text]));
 const esc = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const cta = (label = 'Связаться с нами', href = '', light = false, attrs = '') => `<${href ? 'a' : 'button'} class="cta${light ? ' light-cta' : ''}" ${href ? `href="${href}"` : 'data-contact'} ${attrs}><span>${label}</span><i><img src="assets/${light ? 'd053d' : '8245d'}.svg" alt=""></i></${href ? 'a' : 'button'}>`;
 const projectData = [
@@ -29,24 +29,11 @@ const jobs = [
  ['sales','Менеджер по продажам','Москва','полная занятость','Отдел продаж'],
  ['intern','Стажёр-инженер','Зеленоград','стажировка','Конструкторский отдел']
 ];
-function linkButtons(html) {
- return html.replace(/<button([^>]*?)\sdata-(info|project|news|job)="([^"]+)"([^>]*)>([\s\S]*?)<\/button>/g, (all, before, type, key, after, body) => {
-   let href;
-   if (type === 'info') href = {about:'about.html',press:'press.html',careers:'careers.html'}[key];
-   if (type === 'project') href = `project-${key}.html`;
-   if (type === 'news') href = `article-${newsData[Number(key)]?.[0]}.html`;
-   if (type === 'job') href = `vacancy-${jobs.find(j => j[1] === key)?.[0]}.html`;
-   return href ? `<a${before} href="${href}"${after}>${body}</a>` : all;
- }).replaceAll('href="#about"', 'href="about.html"').replaceAll('href="#press"', 'href="press.html"').replaceAll('href="#careers"', 'href="careers.html"');
-}
-home = linkButtons(home).replace('class="skip" href="about.html"', 'class="skip" href="#about"');
-home = home.replace(/<div class="case-link">[\s\S]*?<\/div>/, block => block.replace('href="#projects"', 'href="projects.html"'));
-await fs.writeFile('index.html', home);
 const header = home.match(/<header[\s\S]*?<\/header>/)[0];
 const footer = home.match(/<footer>[\s\S]*?<\/footer>/)[0];
 const dialogs = home.slice(home.indexOf('<dialog id="contact-dialog"'), home.indexOf('</body>'));
 function innerLinks(html) {
- return html.replaceAll('href="#home"','href="index.html"').replaceAll('href="#projects"','href="index.html#projects"').replaceAll('href="#partners"','href="index.html#partners"').replaceAll('href="#contacts"','href="index.html#contacts"');
+ return html.replaceAll('href="#about"','href="about.html"').replaceAll('href="#press"','href="press.html"').replaceAll('href="#careers"','href="careers.html"').replaceAll('href="#home"','href="index.html"').replaceAll('href="#projects"','href="index.html#projects"').replaceAll('href="#partners"','href="index.html#partners"').replaceAll('href="#contacts"','href="index.html#contacts"');
 }
 function crumbs(items) {
  return `<nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="index.html">Главная</a>${items.map(([label,href]) => `<span aria-hidden="true">/</span>${href ? `<a href="${href}">${esc(label)}</a>` : `<span aria-current="page">${esc(label)}</span>`}`).join('')}</nav>`;
@@ -57,7 +44,7 @@ function panel(title, description, hr = false) {
 const pagination = '<nav class="page-pagination" aria-label="Страницы списка"><span aria-live="polite">[1] / [1]</span><button class="round light" disabled aria-label="Предыдущая страница"><img src="assets/25b2a.svg" alt=""></button><button class="round light" disabled aria-label="Следующая страница"><img src="assets/d053d.svg" alt=""></button></nav>';
 async function page(file,title,body,active='',kind='') {
  let nav = innerLinks(header).replace('class="active"', '').replace(`href="${active}"`, `class="active" aria-current="page" href="${active}"`);
- const head = home.slice(0,home.indexOf('<body>')).replace(/<title>.*?<\/title>/, `<title>${esc(title)} — Н2 Инжиниринг</title>`).replace('<script src="app.js" defer></script>', '<link rel="stylesheet" href="pages.css"><script src="app.js" defer></script><script src="pages.js" defer></script>');
+ const head = home.slice(0,home.indexOf('<body>')).replace('<link rel="stylesheet" href="assets/css/case-vehicle.css">','').replace(/<title>.*?<\/title>/, `<title>${esc(title)} — Н2 Инжиниринг</title>`).replace('<script src="assets/js/app.js" defer></script>', '<link rel="stylesheet" href="assets/css/pages.css"><script src="assets/js/app.js" defer></script><script src="assets/js/pages.js" defer></script>');
  await fs.writeFile(file, `${head}<body class="inner-page ${kind}"><a class="skip" href="#content">Перейти к содержимому</a><div class="page-header">${nav}</div><main id="content" class="page-main wrap">${body}</main>${innerLinks(footer)}${dialogs}</body></html>`);
 }
 const stats = home.match(/<div class="stats">[\s\S]*?<\/sup><\/strong><p>специалистов[\s\S]*?<\/div><\/div>/)[0];
@@ -79,7 +66,7 @@ function newsCards() {
  return `<div class="publication-grid">${newsData.map(([id,title,img,date,source,category])=>`<article data-category="${category}"><span class="publication-image"><img src="assets/${img}" alt="${title}" loading="lazy"></span><div><p class="publication-meta"><time datetime="${date.split('.').reverse().join('-')}">${date}</time><span>${source}</span></p><h3>${title}</h3><a class="text-link" href="article-${id}.html" aria-label="Читать: ${title}">Читать →</a></div></article>`).join('')}</div><p class="publication-empty" hidden>В этом разделе пока нет публикаций.</p>${pagination}`;
 }
 const pressHeading = `<div class="heading-badge"><h1>Пресса <em>о нас</em></h1><span class="badge">Новости, интервью и аналитика</span></div>`;
-const filters = `<div class="publication-filters" aria-label="Категории публикаций">${[['all','Все'],['media','СМИ'],['company','Новости компании'],['video','Видео']].map(([key,label],i)=>`<button data-filter="${key}" aria-pressed="${!i}">${label}</button>`).join('')}</div><p class="sr-only" data-filter-status aria-live="polite"></p>`;
+const filters = `<div class="publication-filters" aria-label="Категории публикаций">${[['all','Все'],['media','СМИ'],['company','Новости компании'],['video','Видео']].map(([key,label],i)=>`<button id="category=${key}" data-filter="${key}" aria-pressed="${!i}">${label}</button>`).join('')}</div><p class="sr-only" data-filter-status aria-live="polite"></p>`;
 await page('press.html','Пресса о нас',`${crumbs([['Пресса о нас']])}${pressHeading}${filters}${newsCards()}`,'press.html','press-page');
 await page('careers.html','Карьера в компании',`${crumbs([['Карьера']])}<div class="heading-badge"><h1>Карьера <em>в компании</em></h1><span class="badge">6 открытых вакансий</span></div><p class="career-lead">Мы — команда инженеров, которая делает водородную энергетику доступной для промышленности. Реальные проекты, сильная команда, гибкий график и ДМС.</p><section class="vacancies"><h2>Открытые <em>вакансии</em></h2><div class="vacancy-list">${jobs.map(([id,title,city,type,department])=>`<article><div><h3><a href="vacancy-${id}.html">${title}</a></h3><p>${city} · ${type} · ${department}</p></div>${cta('Откликнуться',`vacancy-${id}.html`,true)}</article>`).join('')}</div></section>${panel('Не нашли подходящую вакансию?','Отправьте резюме на <a href="mailto:hr@h2team.tech">hr@h2team.tech</a> — мы свяжемся с вами, когда появится подходящая позиция.',true)}`,'careers.html','careers-page');
 function listText(id) { return `<ul>${text[id].replace('от [X] лет, ', '').replace(' — указать нужное', '').replace('[Опционально: английский', 'Английский').replace('командировкам.]', 'командировкам.').replace(/\u2028/g,'\n').split(/\n+/).filter(x=>x.trim()).map(x=>`<li>${esc(x.trim())}</li>`).join('')}</ul>`; }
@@ -88,8 +75,9 @@ for (const [id,title,city,type,department] of jobs) {
  await page(`vacancy-${id}.html`, title, `${crumbs([['Карьера','careers.html'],[title]])}<section class="vacancy-intro"><div><h1>${title}</h1><div class="vacancy-tags"><span class="badge">${city}</span><span class="badge">${type}</span><span class="badge">${department.toLowerCase()}</span></div><p>${id === 'engineer' ? esc(text['4012:1933']) : `Присоединяйтесь к команде Н2 Инжиниринг.`}</p></div>${cta('Откликнуться','',false,`data-contact-subject="Отклик на вакансию «${title}»" data-recipient="hr@h2team.tech"`)}</section>${body}${cta('Откликнуться','',false,`data-contact-subject="Отклик на вакансию «${title}»" data-recipient="hr@h2team.tech"`)}`, 'careers.html','vacancy-page');
 }
 for (const [id,title,img,date] of newsData) {
+ const articleTitle = id === 'bus' ? 'От макета к машине: российско-белорусский водородный проект идёт по графику' : title;
  const paragraphs = id === 'bus' ? text['4012:2013'].split(/\n\n/).map(t=>`<p>${esc(t)}</p>`).join('') : `<p>${title} — публикация из раздела «Пресса о нас».</p><p>Запросить полный материал и дополнительную информацию о проекте можно у команды Н2 Инжиниринг.</p>${cta('Запросить публикацию','',false,`data-contact-subject="Запрос публикации «${title}»"`)}`;
- await page(`article-${id}.html`, title, `${crumbs([['Пресса о нас','press.html'],[title]])}<article class="article-content"><img class="article-hero" src="assets/${img}" alt="${title}"><time>${id==='bus'?'13.10.2026':date}</time><h1>${title}</h1><div class="article-body">${paragraphs}</div></article><section class="related-publications"><div class="heading-badge"><h2>Пресса <em>о нас</em></h2><span class="badge">Новости, интервью и аналитика</span></div>${filters}${newsCards()}</section>`, 'press.html','article-page');
+ await page(`article-${id}.html`, articleTitle, `${crumbs([['Пресса о нас','press.html'],[articleTitle]])}<article class="article-content"><img class="article-hero" src="assets/${img}" alt="${title}"><time>${id==='bus'?'13.10.2026':date}</time><h1>${articleTitle}</h1><div class="article-body">${paragraphs}</div></article><section class="related-publications"><div class="heading-badge"><h2>Пресса <em>о нас</em></h2><span class="badge">Новости, интервью и аналитика</span></div>${filters}${newsCards()}</section>`, 'press.html',id === 'bus' ? 'article-page article-minsk' : 'article-page');
 }
 for (const [id,title,img,desc] of projectData) {
  const isBelaz = id === 'belaz', isRusak = id === 'rusak';
@@ -104,4 +92,4 @@ for (const [id,title,img,desc] of projectData) {
  html=html.replace('</body>', '<dialog class="gallery-dialog dialog" id="gallery-dialog"><button class="close light" aria-label="Закрыть фото">×</button><img src="" alt="" id="gallery-image"></dialog></body>');
  await fs.writeFile(filename,html);
 }
-console.log('Generated 23 internal pages and updated homepage links.');
+console.log('Generated 23 internal pages.');

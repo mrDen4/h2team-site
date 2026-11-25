@@ -1,13 +1,13 @@
 .case-section.has-vehicle-motion .case-image,
 .case-section.has-vehicle-motion.is-rusak .case-image {
-  background-image: url('assets/case-empty-stage.png');
+  background-image: url('../case-empty-stage.png');
   background-size: cover; background-position: center;
 }
 .has-vehicle-motion .case-image::before {
   content: '';
   position: absolute;
   inset: 0;
-  background: url('assets/case-rusak-empty-stage.png') no-repeat;
+  background: url('../case-rusak-empty-stage.png') no-repeat;
   background-size: inherit;
   background-position: inherit;
   background-color: inherit;

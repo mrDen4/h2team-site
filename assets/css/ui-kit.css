@@ -3,9 +3,9 @@
 :root {
   --ui-duration: 220ms;
   --ui-ease: cubic-bezier(0, 0, .58, 1);
-  --ui-primary: linear-gradient(180deg, #ffffff66 0%, #ffffff0f 50%, #ffffff00 51%, #00000024 100%), url('assets/b162e.png'), linear-gradient(90deg, #823981, #6042a0 55%, #3762b0);
-  --ui-primary-hover: linear-gradient(180deg, #ffffff66 0%, #ffffff0f 50%, #ffffff00 51%, #1f1f1f24 100%), url('assets/b162e.png'), linear-gradient(90deg, #915190, #7359ab 55%, #4f75b9);
-  --ui-light: linear-gradient(180deg, #ffffffe6, #ffffff00 45%), linear-gradient(#ffffffcc, #ffffffcc), url('assets/bc77f.png'), linear-gradient(#fff, #e2e5ef);
+  --ui-primary: linear-gradient(180deg, #ffffff66 0%, #ffffff0f 50%, #ffffff00 51%, #00000024 100%), url('../b162e.png'), linear-gradient(90deg, #823981, #6042a0 55%, #3762b0);
+  --ui-primary-hover: linear-gradient(180deg, #ffffff66 0%, #ffffff0f 50%, #ffffff00 51%, #1f1f1f24 100%), url('../b162e.png'), linear-gradient(90deg, #915190, #7359ab 55%, #4f75b9);
+  --ui-light: linear-gradient(180deg, #ffffffe6, #ffffff00 45%), url('../bc77f.png'), linear-gradient(#fff, #e2e5ef);
 }
 
 /* Separate composited surfaces allow gradients and metallic texture to fade. */
@@ -26,17 +26,18 @@
   background-size: cover;
   background-blend-mode: normal;
   color: #823981;
-  border-color: #fff;
+  border-color: transparent;
 }
 .cta > span::before, .cta > i::before, .primary::before,
 button.round::before, .jobs .round::before, .header nav a::before {
   content: '';
   position: absolute;
-  inset: -1px;
+  inset: 0;
   border-radius: inherit;
   z-index: -1;
   pointer-events: none;
   background: var(--ui-primary-hover);
+  background-repeat: no-repeat;
   background-size: cover;
   background-blend-mode: normal, soft-light, normal;
   opacity: 0;
@@ -47,18 +48,67 @@ button.round.light::before, .jobs .round.light::before {
   background-image: var(--ui-primary);
 }
 
+/* The kit exports the brushed colour in the texture itself. */
+.cta:not(.light-cta) > span, .cta:not(.light-cta) > i {
+  background-blend-mode: normal;
+}
+.cta { gap: 3px; }
+.cta > :is(span, i), .header-actions .pill, button.round, .jobs .round,
+.menu-toggle.light, .close.light, .header nav a {
+  border-color: transparent;
+  background-origin: border-box;
+  background-repeat: no-repeat;
+  overflow: hidden;
+}
+/* Paint the silver surface through the entire circle, including its edge. */
+button.round, .jobs .round, .menu-toggle.light, .dialog .close.light {
+  appearance: none;
+  border: 0;
+  border-radius: 50%;
+}
+button.round.light, .jobs .round.light {
+  background: url('../bc77f.png') center / cover no-repeat,
+              linear-gradient(155deg, #fbfbfd, #e2e4ed) #e8e9ef;
+}
+.project-photo .project-arrow, .portfolio-photo .project-arrow {
+  background: url('../e605f.png') center / 100% 100% no-repeat;
+  transition: filter var(--ui-duration) var(--ui-ease);
+}
+:is(.project-photo, .portfolio-photo):focus-visible .project-arrow {
+  filter: brightness(.93);
+}
+@media (hover: hover) and (pointer: fine) {
+  :is(.project-photo, .portfolio-photo):hover .project-arrow {
+    background: url('../e605f.png') center / 100% 100% no-repeat;
+    filter: brightness(.93);
+  }
+}
+
+@media (min-width: 1001px) {
+  .cta { font-size: 16px; font-weight: 400; line-height: 19px; }
+  .cta > span { min-height: 51px; padding: 15px 27px; }
+  .cta > i { width: 49px; height: 49px; }
+  .cta > i img { width: 18px; height: 18px; }
+  .case-link .cta > span { min-width: 237px; }
+  .project-feature .cta > span { min-width: 166px; }
+  .press .section-head .cta > span { min-width: 183px; }
+  .project-photo .project-arrow, .portfolio-photo .project-arrow {
+    right: 5%; width: 70px; height: 72px;
+  }
+}
+
 /* The light arrow fades to the corresponding white SVG from the kit. */
 .light-cta > i::after, button.round.light::after, .jobs .round.light::after {
   content: '';
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: var(--ui-arrow, url('assets/8245d.svg')) center / 18px 18px no-repeat;
+  background: var(--ui-arrow, url('../8245d.svg')) center / 18px 18px no-repeat;
   opacity: 0;
   transition: opacity var(--ui-duration) var(--ui-ease);
 }
 button.round[data-benefit='-1'], button.round[data-case='-1'] {
-  --ui-arrow: url('assets/188a4.svg');
+  --ui-arrow: url('../188a4.svg');
 }
 .jobs .round.light::after { background-size: 13px 13px; }
 .header nav a {
@@ -69,10 +119,18 @@ button.round[data-benefit='-1'], button.round[data-case='-1'] {
     border-color var(--ui-duration) var(--ui-ease),
     box-shadow var(--ui-duration) var(--ui-ease);
 }
-.header nav a.active { border-color: #ffffffb3; }
+.header nav a.active {
+  border: 0;
+  margin: 1px;
+}
+.header nav a.active, .header nav a::before {
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 100% 100%, cover, 100% 100%;
+}
 .header nav a:focus-visible, .header nav a:active {
   color: #fff;
-  border-color: #ffffffb3;
+  border-color: transparent;
   box-shadow: 0 6px 14px #32195a4d;
 }
 .header nav a:active::before { opacity: 1; }
@@ -88,7 +146,7 @@ button.round[data-benefit='-1'], button.round[data-case='-1'] {
 .light-cta:focus-visible > span { color: #fff; }
 .light-cta:focus-visible > span, .light-cta:focus-visible > i,
 button.round.light:focus-visible {
-  border-color: #ffffffb3;
+  border-color: transparent;
   box-shadow: 0 8px 20px #32195a6b;
 }
 .light-cta:focus-visible > i::after, button.round.light:focus-visible::after,
@@ -96,7 +154,7 @@ button.round.light:focus-visible {
 .light-cta:focus-visible > i > img, button.round.light:focus-visible > img,
 .jobs > :is(button,a):focus-visible .round.light > img { opacity: 0; }
 .jobs > :is(button,a):focus-visible .round {
-  border-color: #ffffffb3;
+  border-color: transparent;
   box-shadow: 0 8px 20px #32195a6b;
 }
 
@@ -107,13 +165,13 @@ button.round.light:focus-visible {
   .header nav a:hover {
     background-color: transparent;
     color: #fff;
-    border-color: #ffffffb3;
+    border-color: transparent;
     box-shadow: 0 6px 14px #32195a4d;
   }
   .light-cta:hover > span { color: #fff; }
   .light-cta:hover > span, .light-cta:hover > i, button.round.light:hover,
   .jobs > :is(button,a):hover .round {
-    border-color: #ffffffb3;
+    border-color: transparent;
     box-shadow: 0 8px 20px #32195a6b;
   }
   button.round.primary:hover { box-shadow: 0 8px 22px #33408073; }

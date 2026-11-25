@@ -1,8 +1,8 @@
 import fs from 'node:fs/promises';
 const assets = new Map();
-for (const file of await fs.readdir('.')) {
+for (const file of await fs.readdir('docs/design')) {
   if (!/^figma-.*\.txt$/.test(file)) continue;
-  const text = await fs.readFile(file, 'utf8');
+  const text = await fs.readFile(`docs/design/${file}`, 'utf8');
   const prefix = text.match(/const assetPathPrefix = "([^"]+)/)[1];
   for (const [, name] of text.matchAll(/\$\{assetPathPrefix\}\/([a-f0-9]+\.(?:png|svg))/g)) assets.set(name, `${prefix}/${name}`);
 }

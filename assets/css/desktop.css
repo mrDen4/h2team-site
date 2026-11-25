@@ -33,9 +33,6 @@
   .benefit h3 { line-height: 1.2; }
   .benefit p { margin-top: 18px; }
   .benefit-symbol { right: 3px; }
-  .benefits .round {
-    background: linear-gradient(#ffffffcf,#d6d8e18c), url('assets/3f705.png') center / cover;
-  }
   .benefit-symbol { transform: none; }
   .about { padding-top: 114px; padding-bottom: 100px; }
   .about-copy { grid-template-columns: 640px 449px; gap: 111px; min-height: 215px; margin-top: 35px; }
@@ -72,7 +69,7 @@
   .case-section.is-rusak .case-dot-three { left: calc(50% + 279.5px); top: 531px; }
   .case-section.is-rusak .case-dot-four { display: block; left: calc(50% + 467.5px); top: 659px; }
   .case-section.is-rusak .case-image {
-    background-image: linear-gradient(160deg, #ffffffe6 8%, #ffffff7a 34%, transparent 50%), linear-gradient(0deg, #61385ae6, transparent 28%), url('assets/eb2b4.png');
+    background-image: linear-gradient(160deg, #ffffffe6 8%, #ffffff7a 34%, transparent 50%), linear-gradient(0deg, #61385ae6, transparent 28%), url('../eb2b4.png');
   }
   .case-bottom { padding-bottom: 0; min-height: 139px; }
   .case-bottom > div:first-child { width: 320px; flex-shrink: 0; }
@@ -87,7 +84,7 @@
   .projects { padding-top: 114px; }
   .projects h2 { line-height: 1.0430949; }
   .projects-intro { max-width: 722px; line-height: 1.0867236; margin: 63.62px 0 38.14px; }
-  .project-feature { border-radius: 0; mask: url('assets/96817.svg') 0 0 / 100% 100% no-repeat; }
+  .project-feature { border-radius: 0; mask: url('../96817.svg') 0 0 / 100% 100% no-repeat; }
   .project-feature > img { position: absolute; left: -11.0926%; top: -45.53%; width: 120.267%; height: 187.413%; max-width: none; object-fit: cover; }
   .project-grid { gap: 26px; margin-top: 30.68px; }
   .project-photo { aspect-ratio: 587 / 573; }
@@ -132,6 +129,7 @@
 }
 
 @media (min-width: 1001px) {
+  .hero:before { background-image: linear-gradient(#0e122633,#10142824 50%,#0e12242b), url("../hero-desktop.png"); }
   .benefit-track {
     --benefit-gap: clamp(20px, 2.1vw, 40px);
     gap: var(--benefit-gap);

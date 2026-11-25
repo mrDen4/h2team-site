@@ -20,3 +20,9 @@ document.querySelectorAll('[data-gallery]').forEach(button => {
     dialog.showModal();
   });
 });
+
+if (document.body.classList.contains('press-page')) {
+  const category = new URLSearchParams(location.hash.slice(1)).get('category');
+  const filter = Array.from(document.querySelectorAll('[data-filter]')).find(button => button.dataset.filter === category);
+  filter?.click();
+}

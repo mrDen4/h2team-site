@@ -161,7 +161,6 @@ $$('[data-case]').forEach(button => button.addEventListener('click', async () =>
   $('#case-description').textContent = item.description;
   $('#case-caption').innerHTML = item.caption;
   $('#case-count').textContent = `[0${currentCase + 1}] / [02]`;
-  $('.case-top .cta').href = `project-${item.id}.html`;
   $('#case-stats').innerHTML = item.stats.map(([value, unit, label]) => `<div><strong>[${value}]<small>${unit}</small></strong><p>${label}</p></div>`).join('');
   const incoming = fade(copy, [
     {opacity: 0, transform: 'translateY(10px)'},
