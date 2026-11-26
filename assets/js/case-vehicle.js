@@ -2,7 +2,7 @@
 // Sprite coordinates are local; placement preserves the 2752 × 1536 layout.
 const vehicles = {
   belaz: {
-    photo: 'assets/case-belaz-transparent.png',
+    photo: 'assets/case-belaz-transparent.webp',
     placement: [543,281,1.027],
     wheels: [
       [0,735,525,281,337,167,'M736 729Q736 655 780 588L791 562Q835 519 913 529C982 530 1016 625 1014 705Q1014 822 947 850Q900 866 830 851Q749 844 736 729Z'],
@@ -12,7 +12,7 @@ const vehicles = {
     lamps: [[405,690,13],[540,689,14],[358,597,12],[740,563,15]]
   },
   rusak: {
-    photo: 'assets/case-rusak-transparent.png',
+    photo: 'assets/case-rusak-transparent.webp',
     placement: [136,88,1.4415],
     wheels: [
       [3,638,497,201,215,147,'M641 611Q645 539 690 511Q722 490 772 504Q818 520 832 596Q844 668 791 698Q748 721 690 696Q644 677 641 611Z'],
@@ -52,7 +52,7 @@ export class CaseVehicleMotion {
     this.resizeObserver = new ResizeObserver(resize);
     this.resizeObserver.observe(this.container);
     resize();
-    this.ready = Promise.all(['assets/case-empty-stage.png', 'assets/case-rusak-empty-stage.png', ...Object.values(vehicles).flatMap(v => [v.photo, ...v.wheels.map(([number]) => 'assets/wheel-roll-' + number + '.png')])].map(src => {
+    this.ready = Promise.all(['assets/case-empty-stage.webp', 'assets/case-rusak-empty-stage.webp', ...Object.values(vehicles).flatMap(v => [v.photo, ...v.wheels.map(([number]) => 'assets/wheel-roll-' + number + '.png')])].map(src => {
       const image = new Image(); image.src = src; return image.decode();
     })).then(() => { section.classList.add('has-vehicle-motion'); });
     reducedMotion.addEventListener('change', event => {

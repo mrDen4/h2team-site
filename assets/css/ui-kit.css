@@ -3,9 +3,9 @@
 :root {
   --ui-duration: 220ms;
   --ui-ease: cubic-bezier(0, 0, .58, 1);
-  --ui-primary: linear-gradient(180deg, #ffffff66 0%, #ffffff0f 50%, #ffffff00 51%, #00000024 100%), url('../b162e.png'), linear-gradient(90deg, #823981, #6042a0 55%, #3762b0);
-  --ui-primary-hover: linear-gradient(180deg, #ffffff66 0%, #ffffff0f 50%, #ffffff00 51%, #1f1f1f24 100%), url('../b162e.png'), linear-gradient(90deg, #915190, #7359ab 55%, #4f75b9);
-  --ui-light: linear-gradient(180deg, #ffffffe6, #ffffff00 45%), url('../bc77f.png'), linear-gradient(#fff, #e2e5ef);
+  --ui-primary: linear-gradient(180deg, #ffffff66 0%, #ffffff0f 50%, #ffffff00 51%, #00000024 100%), url('../b162e.webp'), linear-gradient(90deg, #823981, #6042a0 55%, #3762b0);
+  --ui-primary-hover: linear-gradient(180deg, #ffffff66 0%, #ffffff0f 50%, #ffffff00 51%, #1f1f1f24 100%), url('../b162e.webp'), linear-gradient(90deg, #915190, #7359ab 55%, #4f75b9);
+  --ui-light: linear-gradient(180deg, #ffffffe6, #ffffff00 45%), url('../bc77f.webp'), linear-gradient(#fff, #e2e5ef);
 }
 
 /* Separate composited surfaces allow gradients and metallic texture to fade. */
@@ -67,7 +67,7 @@ button.round, .jobs .round, .menu-toggle.light, .dialog .close.light {
   border-radius: 50%;
 }
 button.round.light, .jobs .round.light {
-  background: url('../bc77f.png') center / cover no-repeat,
+  background: url('../bc77f.webp') center / cover no-repeat,
               linear-gradient(155deg, #fbfbfd, #e2e4ed) #e8e9ef;
 }
 .project-photo .project-arrow, .portfolio-photo .project-arrow {

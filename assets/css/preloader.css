@@ -1,0 +1,53 @@
+@property --loader-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.site-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  background-color: #7c8090;
+  opacity: 1;
+  transition: opacity 650ms ease-in-out;
+  animation: loader-failsafe 0s 6s forwards;
+}
+.site-preloader-logo {
+  z-index: 1;
+  position: relative;
+  display: block;
+  width: clamp(220px, 34vw, 340px);
+  aspect-ratio: 1.31;
+  isolation: isolate;
+  clip-path: ellipse(49% 49% at 50% 50%);
+  transform: rotate(-2deg);
+}
+.site-preloader-logo::before,
+.site-preloader-fill {
+  position: absolute;
+  inset: 0;
+  background: url('../hero-desktop.webp') 58.3% 39.6% / 291% auto no-repeat;
+}
+.site-preloader-logo::before {
+  content: '';
+  filter: grayscale(1) brightness(.85);
+  opacity: .35;
+}
+.site-preloader-fill {
+  mask-image: conic-gradient(from 0deg, #000 0deg var(--loader-angle), transparent var(--loader-angle) 360deg);
+  -webkit-mask-image: conic-gradient(from 0deg, #000 0deg var(--loader-angle), transparent var(--loader-angle) 360deg);
+  animation: loader-fill 2.4s cubic-bezier(.42, 0, .3, 1) forwards;
+}
+.site-preloader.is-ready { opacity: 0; }
+@keyframes loader-fill {
+  to { --loader-angle: 360deg; }
+}
+@keyframes loader-failsafe { to { visibility: hidden; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .site-preloader { transition: none; }
+  .site-preloader-fill { animation: none; --loader-angle: 360deg; }
+}
