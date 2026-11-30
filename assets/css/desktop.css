@@ -34,10 +34,10 @@
   .benefit p { margin-top: 18px; }
   .benefit-symbol { right: 3px; }
   .benefit-symbol { transform: none; }
-  .about { padding-top: 114px; padding-bottom: 100px; }
+  .about { padding-top: 114px; padding-bottom: 72px; }
   .about-copy { grid-template-columns: 640px 449px; gap: 111px; min-height: 215px; margin-top: 35px; }
   .about-copy > p:last-child { line-height: 1.0867236; }
-  .stats { height: 205px; margin-top: 0; margin-bottom: 52px; }
+  .stats { height: 172px; margin-top: 0; margin-bottom: 36px; }
   .stats > div { padding: 29px 24px 0; }
   .stats strong { font-size: 77.268px; line-height: 1.0430949; height: 81px; }
   .stats p { margin-top: 10px; line-height: 1.0430949; }
@@ -53,7 +53,7 @@
   .case-top p { max-width: 642.51px; min-height: 51.04px; margin-top: 21.28px; line-height: 1.0867236; }
   .case-top .cta { margin-top: 57.67px; }
   .case-controls { margin-top: 0; }
-  .case-image { mask: url('#case-frame-mask'); }
+  .case-image { -webkit-mask: url('#case-frame-mask'); mask: url('#case-frame-mask'); }
   .case-callouts { display: block; position: absolute; inset: 0; pointer-events: none; }
   .case-lines { position: absolute; left: calc(50% - 75.09px); top: 561.71px; max-width: none; }
   .case-lines-rusak { display: none; }
@@ -129,7 +129,7 @@
 }
 
 @media (min-width: 1001px) {
-  .hero:before { background-image: linear-gradient(#0e122633,#10142824 50%,#0e12242b), url("../hero-desktop.webp"); }
+  .hero:before { background-image: linear-gradient(#0e122633,#10142824 50%,#0e12242b), url("../hero-desktop.png"); }
   .benefit-track {
     --benefit-gap: clamp(20px, 2.1vw, 40px);
     gap: var(--benefit-gap);
